@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'claude-starter',
+    titulo: 'Claude Starter Pack',
+    descripcion: 'Cómo dejar tu Claude listo en un día: 5 pasos para configurar skills, tareas programadas, artifacts, plugins y la extensión de Chrome.',
+    categoria: 'Recursos',
+    fecha: '2026-11-23',
+    archivo: '/guias/claude_starter.pdf',
+    destacada: true,
+  },
+  {
     id: 'prompts-dieta-claude',
     titulo: 'Prompts: Dieta y Rutina con Claude',
     descripcion: 'Prompts listos para que Claude te arme un plan de alimentación y rutina de ejercicio personalizado, con tus datos reales.',
