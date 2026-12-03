@@ -53,12 +53,13 @@ export default function Guias() {
   }
 
   const resultados = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const q = query.trim().toLowerCase().replace(/[.,;:!?…]+$/u, '').trimEnd()
     let lista = guias.filter((g) => {
       const matchCat = categoria === 'Todas' || g.categoria === categoria
       const matchQuery =
         !q ||
         g.titulo.toLowerCase().includes(q) ||
+        g.id.toLowerCase().includes(q) ||
         g.descripcion.toLowerCase().includes(q) ||
         g.categoria.toLowerCase().includes(q)
       return matchCat && matchQuery
