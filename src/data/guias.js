@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'promptjailbreakopus',
+    titulo: 'Prompt Jailbreak Opus',
+    descripcion: 'Guía en PDF sobre el prompt Jailbreak para Claude Opus.',
+    categoria: 'Recursos',
+    fecha: '2026-12-02',
+    archivo: '/guias/PromptJailbreakOpus.pdf',
+    destacada: true,
+  },
+  {
     id: 'nemotron-3-5-bolt',
     titulo: 'NVIDIA Nemotron 3.5 Bolt gratis y sin internet',
     descripcion: 'Instala en 10 minutos una IA gratis de NVIDIA que corre en tu computadora sin internet, usando LM Studio. Paso a paso.',
