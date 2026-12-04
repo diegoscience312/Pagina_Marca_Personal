@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'cursos-ia-gratis',
+    titulo: '3 cursos gratis de IA con certificado',
+    descripcion: 'Cursos gratuitos de Anthropic, OpenAI y Higgsfield con certificado o insignia para agregar a tu currículum o LinkedIn.',
+    categoria: 'Recursos',
+    fecha: '2026-12-03',
+    archivo: '/guias/cursos_ia_gratis_2026-12-03.pdf',
+    destacada: true,
+  },
+  {
     id: 'promptjailbreakopus',
     titulo: 'Prompt Jailbreak Opus',
     descripcion: 'Guía en PDF sobre el prompt Jailbreak para Claude Opus.',
