@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'jarvis-rayban-meta',
+    titulo: 'JARVIS en tus Ray-Ban Meta (iPhone y Android)',
+    descripcion: 'Convierte tus Ray-Ban Meta en un asistente tipo JARVIS que ve, escucha y te responde con voz, usando Claude Code o Gemini Live. Paso a paso.',
+    categoria: 'Recursos',
+    fecha: '2026-12-08',
+    archivo: '/guias/guia-jarvis-rayban-meta.pdf',
+    destacada: true,
+  },
+  {
     id: 'cursos-ia-gratis',
     titulo: '3 cursos gratis de IA con certificado',
     descripcion: 'Cursos gratuitos de Anthropic, OpenAI y Higgsfield con certificado o insignia para agregar a tu currículum o LinkedIn.',
