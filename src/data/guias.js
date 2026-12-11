@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'suscripciones-estudiantes',
+    titulo: '20 suscripciones gratis o con descuento para estudiantes',
+    descripcion: 'Google AI Pro, Copilot, Notion, Figma, Spotify, YouTube Premium y más: precio normal, precio de estudiante y el link oficial de cada oferta.',
+    categoria: 'Recursos',
+    fecha: '2026-12-10',
+    archivo: '/guias/20-suscripciones-gratis-estudiantes.pdf',
+    destacada: true,
+  },
+  {
     id: 'jarvis-rayban-meta',
     titulo: 'JARVIS en tus Ray-Ban Meta (iPhone y Android)',
     descripcion: 'Convierte tus Ray-Ban Meta en un asistente tipo JARVIS que ve, escucha y te responde con voz, usando Claude Code o Gemini Live. Paso a paso.',
