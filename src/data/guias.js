@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'prompt-antes-de-dormir',
+    titulo: 'El prompt que mando antes de dormir',
+    descripcion: 'El prompt completo para dejar a Claude Code trabajando toda la noche, más 4 tips para que no se quede esperando tu aprobación.',
+    categoria: 'Claude Code',
+    fecha: '2026-12-11',
+    archivo: '/guias/prompt-antes-de-dormir.pdf',
+    destacada: true,
+  },
+  {
     id: 'suscripciones-estudiantes',
     titulo: '20 suscripciones gratis o con descuento para estudiantes',
     descripcion: 'Google AI Pro, Copilot, Notion, Figma, Spotify, YouTube Premium y más: precio normal, precio de estudiante y el link oficial de cada oferta.',
