@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'ia-gratis-estudiantes-extras',
+    titulo: 'IA gratis para estudiantes: 20 suscripciones + extras',
+    descripcion: 'Google AI Plus, Kiro, Cursor, Copilot, Perplexity, Lovable, Replit y más: lo que puedes usar gratis o a mitad de precio con tu correo de estudiante, con el link oficial de cada una.',
+    categoria: 'Recursos',
+    fecha: '2026-12-15',
+    archivo: '/guias/ia-gratis-estudiantes-con-extras.pdf',
+    destacada: true,
+  },
+  {
     id: 'prompt-antes-de-dormir',
     titulo: 'El prompt que mando antes de dormir',
     descripcion: 'El prompt completo para dejar a Claude Code trabajando toda la noche, más 4 tips para que no se quede esperando tu aprobación.',
