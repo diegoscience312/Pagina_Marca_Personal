@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'ia-local-chatgpt-gratis',
+    titulo: 'Tu propio ChatGPT gratis en tu compu (IA local)',
+    descripcion: 'Paso a paso para correr IA local con Ollama y Open WebUI: qué modelo usar según tu RAM, los comandos exactos y cómo bajar modelos sin censura de Hugging Face.',
+    categoria: 'Recursos',
+    fecha: '2026-12-16',
+    archivo: '/guias/ia-local-chatgpt-gratis.pdf',
+    destacada: true,
+  },
+  {
     id: 'ia-gratis-estudiantes-extras',
     titulo: 'IA gratis para estudiantes: 20 suscripciones + extras',
     descripcion: 'Google AI Plus, Kiro, Cursor, Copilot, Perplexity, Lovable, Replit y más: lo que puedes usar gratis o a mitad de precio con tu correo de estudiante, con el link oficial de cada una.',
