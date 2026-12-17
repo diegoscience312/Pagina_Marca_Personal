@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'echo-dot-jarvis',
+    titulo: 'Tu Echo Dot viejo ahora es Jarvis (sin Alexa)',
+    descripcion: 'Cómo quitarle Alexa a tu Echo con echo-dot-assist y conectarlo a Home Assistant: modelos compatibles, instalación, palabra "Hey Jarvis" y colores del anillo de luz.',
+    categoria: 'Recursos',
+    fecha: '2026-12-16',
+    archivo: '/guias/echo-dot-jarvis.pdf',
+    destacada: true,
+  },
+  {
     id: 'ia-local-chatgpt-gratis',
     titulo: 'Tu propio ChatGPT gratis en tu compu (IA local)',
     descripcion: 'Paso a paso para correr IA local con Ollama y Open WebUI: qué modelo usar según tu RAM, los comandos exactos y cómo bajar modelos sin censura de Hugging Face.',
