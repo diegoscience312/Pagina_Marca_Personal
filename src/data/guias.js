@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'rork-github-a-app-iphone',
+    titulo: 'El link de tu repo se vuelve app de iPhone (Rork)',
+    descripcion: 'Cómo convertir tu proyecto de GitHub en una app de iPhone con Rork: pegas el link de tu repo, le das acceso, la pruebas en tu celular con Rork Max y la subes a la App Store.',
+    categoria: 'Recursos',
+    fecha: '2026-12-18',
+    archivo: '/guias/rork-github-a-app-iphone.pdf',
+    destacada: true,
+  },
+  {
     id: 'echo-dot-jarvis',
     titulo: 'Tu Echo Dot viejo ahora es Jarvis (sin Alexa)',
     descripcion: 'Cómo quitarle Alexa a tu Echo con echo-dot-assist y conectarlo a Home Assistant: modelos compatibles, instalación, palabra "Hey Jarvis" y colores del anillo de luz.',
