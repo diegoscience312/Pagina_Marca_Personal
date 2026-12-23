@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'ultron-asistente-de-voz',
+    titulo: 'Instala Ultron en tu computadora (gratis)',
+    descripcion: 'Paso a paso para instalar Ultron, el asistente de voz con IA, en Windows: los comandos para copiar y pegar, tu clave gratis, cómo ponerlo en español y qué hacer si te sale un error.',
+    categoria: 'Recursos',
+    fecha: '2026-12-23',
+    archivo: '/guias/ultron-asistente-de-voz.pdf',
+    destacada: true,
+  },
+  {
     id: 'rork-github-a-app-iphone',
     titulo: 'El link de tu repo se vuelve app de iPhone (Rork)',
     descripcion: 'Cómo convertir tu proyecto de GitHub en una app de iPhone con Rork: pegas el link de tu repo, le das acceso, la pruebas en tu celular con Rork Max y la subes a la App Store.',
