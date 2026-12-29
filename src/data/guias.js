@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'ruido-carro-chatgpt',
+    titulo: 'Descubre qué le falla a tu carro con su ruido',
+    descripcion: 'El prompt para que ChatGPT escuche el ruido de tu carro y te diga qué pieza podría ser: cómo grabarlo, cómo subirlo, qué datos darle y cuándo no seguir manejando. Necesitas ChatGPT de paga.',
+    categoria: 'Recursos',
+    fecha: '2026-12-29',
+    archivo: '/guias/ruido-carro-chatgpt.pdf',
+    destacada: true,
+  },
+  {
     id: 'ultron-asistente-de-voz',
     titulo: 'Instala Ultron en tu computadora (gratis)',
     descripcion: 'Paso a paso para instalar Ultron, el asistente de voz con IA, en Windows: los comandos para copiar y pegar, tu clave gratis, cómo ponerlo en español y qué hacer si te sale un error.',
