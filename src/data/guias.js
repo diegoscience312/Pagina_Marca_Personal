@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: '5-ias-sin-censura',
+    titulo: '5 IAs sin censura y cómo usarlas',
+    descripcion: 'Los links de DeepSeek, Kimi, GLM y Qwen, qué cambia entre la versión oficial y la que no tiene censura, y cómo instalar Qwen gratis en tu compu paso a paso, según el equipo que tengas.',
+    categoria: 'Recursos',
+    fecha: '2026-12-30',
+    archivo: '/guias/5-ias-sin-censura.pdf',
+    destacada: true,
+  },
+  {
     id: 'ruido-carro-chatgpt',
     titulo: 'Descubre qué le falla a tu carro con su ruido',
     descripcion: 'El prompt para que ChatGPT escuche el ruido de tu carro y te diga qué pieza podría ser: cómo grabarlo, cómo subirlo, qué datos darle y cuándo no seguir manejando. Necesitas ChatGPT de paga.',
