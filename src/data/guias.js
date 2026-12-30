@@ -29,6 +29,15 @@ export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────
   {
+    id: 'iris-apps-gratis',
+    titulo: 'Apps gratis en lugar de las que pagas (Iris)',
+    descripcion: 'Alternativas gratis a CapCut, ChatGPT, Spotify y YouTube Premium, con sus links y cómo instalarlas paso a paso en Android y iPhone. También cuándo necesitas Iris, cuánto cuesta y cómo no pagarlo.',
+    categoria: 'Recursos',
+    fecha: '2026-12-30',
+    archivo: '/guias/iris-apps-gratis.pdf',
+    destacada: true,
+  },
+  {
     id: '5-ias-sin-censura',
     titulo: '5 IAs sin censura y cómo usarlas',
     descripcion: 'Los links de DeepSeek, Kimi, GLM y Qwen, qué cambia entre la versión oficial y la que no tiene censura, y cómo instalar Qwen gratis en tu compu paso a paso, según el equipo que tengas.',
