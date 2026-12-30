@@ -32,3 +32,6 @@ _image-originals/
 
 # Carpeta fuente de PDFs (los servidos están en public/guias)
 /guias/
+
+# Archivos personales que no son parte de la página
+Investigacion_nichos_MVP.xlsx
