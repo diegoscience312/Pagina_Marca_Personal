@@ -1,318 +1,218 @@
-import { useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { useNavigate } from 'react-router-dom'
-import ParticleBackground from '../components/ParticleBackground'
+import SiteShell from '../components/SiteShell'
+import { ArrowUpRight } from '../components/Icons'
 
-const inView = (delay = 0) => ({
-  initial: { opacity: 0, y: 26 },
+// Estilo minimalista (tipo Apple): blanco y grises sobre vidrio, sin color
+const GRID = '#ffffff'
+const GRID_URL = 'https://www.skool.com/the-grid-5633'
+
+const reveal = (delay = 0) => ({
+  initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
 })
 
-const skoolComments = [
-  '/imagenes/skool1.png',
-  '/imagenes/skool2.png',
-  '/imagenes/skool3.png',
-  '/imagenes/skool4.png',
-  '/imagenes/skool5.png',
-]
-const commentsColA = skoolComments
-const commentsColB = [skoolComments[2], skoolComments[4], skoolComments[1], skoolComments[3], skoolComments[0]]
+const comentarios = ['/imagenes/skool1.png', '/imagenes/skool2.png', '/imagenes/skool3.png', '/imagenes/skool4.png', '/imagenes/skool5.png']
+const comentariosB = [comentarios[2], comentarios[4], comentarios[1], comentarios[3], comentarios[0]]
 
-const maskY = {
-  maskImage: 'linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent)',
-  WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent)',
+const cursos = ['Claude AI', 'Claude Cowork', 'Claude Code']
+
+const extras = [
+  { t: 'Templates y recursos', d: 'Listos para copiar y usar.', icono: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
+  { t: 'Tips cada semana', d: 'Lo nuevo de IA, sin ruido.', icono: 'M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z' },
+  { t: 'Comunidad activa', d: 'Resuelve dudas con +1.7K personas que usan IA.', icono: 'M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM21 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', ancho: true },
+]
+
+function Icono({ d }) {
+  return (
+    <span className="grid place-items-center w-10 h-10 md:w-11 md:h-11 rounded-[12px] bg-white/[0.07] ring-1 ring-white/10 text-white/85">
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+    </span>
+  )
 }
 
-function MarqueeCol({ items, reverse = false, className = '' }) {
+function Columna({ items, reverse = false, className = '' }) {
   return (
     <motion.div
-      className={`flex flex-col gap-4 ${className}`}
+      className={`flex flex-col gap-3 ${className}`}
       animate={{ y: reverse ? ['-50%', '0%'] : ['0%', '-50%'] }}
-      transition={{ duration: 34, repeat: Infinity, ease: 'linear' }}
+      transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
     >
       {[...items, ...items].map((src, i) => (
-        <div key={i} className="rounded-xl overflow-hidden flex-shrink-0" style={{ border: '1px solid rgba(255,255,255,0.12)' }}>
-          <img src={src} alt="Comentario de un alumno en Skool" loading="lazy" className="w-full block" />
-        </div>
+        <img key={i} src={src} alt="Comentario de un miembro en Skool" loading="lazy" className="w-full block rounded-2xl ring-1 ring-white/10" />
       ))}
     </motion.div>
   )
 }
 
-const gridFeatures = [
-  'Curso: Claude AI desde cero',
-  'Curso: Claude Cowork desde cero',
-  'Curso: Claude Code desde cero',
-  'Templates y recursos listos para usar',
-  'Tips y novedades de IA cada semana',
-  'Comunidad activa para resolver dudas',
-]
-
-const vaultFeatures = [
-  'Todo lo de The Grid, incluido',
-  'Clases en vivo cada semana',
-  'Mentoría directa 1:1 con Diego',
-  'Proyectos reales que generan ingresos',
-  'Automatizaciones y agentes que venden por ti',
-  'Flujos n8n & ManyChat PRO listos',
-  'Comunidad privada de fundadores',
-  'Precio de fundador (solo pre-lanzamiento)',
-]
+function BotonUnirse({ className = '' }) {
+  return (
+    <a
+      href={GRID_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-[14px] font-semibold text-[#0a0a0a] transition-transform active:scale-[0.98] ${className}`}
+      style={{ background: GRID }}
+    >
+      Únete gratis a The Grid <ArrowUpRight />
+    </a>
+  )
+}
 
 export default function Comunidad() {
-  const navigate = useNavigate()
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
-
-  const goVault = () => { window.location.href = '/the-vault/' }
-  const goGrid = () => window.open('https://www.skool.com/the-grid-5633', '_blank')
-  const scrollToPlanes = () => document.getElementById('planes')?.scrollIntoView({ behavior: 'smooth' })
-
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white" style={{ overflowY: 'auto' }}>
-      <ParticleBackground />
-      <div
-        className="fixed inset-0 pointer-events-none z-0"
-        style={{ background: 'radial-gradient(900px circle at 78% 4%, rgba(255,106,61,0.12), transparent 55%)' }}
-      />
+    <SiteShell>
+      {/* ── HERO ── */}
+      <section className="pt-10 md:pt-16 grid md:grid-cols-[1.15fr_0.85fr] gap-10 md:gap-12 items-center">
+        <div>
+          <motion.span
+            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 h-7 px-3 rounded-full bg-[#141414] text-[11px] font-semibold tracking-wide text-white/70"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-white/70" />
+            COMUNIDAD GRATIS DE IA
+          </motion.span>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 py-7">
-        {/* Back */}
-        <motion.button
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          onClick={() => navigate('/')}
-          className="flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors mb-10 cursor-pointer bg-transparent border-none"
-        >
-          ← Volver
-        </motion.button>
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.06 }}
+            className="mt-5 font-display text-[34px] leading-[1.02] md:text-[56px] font-bold tracking-[-0.03em] text-balance"
+          >
+            Aprende IA gratis, <span className="text-white/45">con personas que ya la usan.</span>
+          </motion.h1>
 
-        {/* ══ HERO (asimétrico) ══ */}
-        <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-8 md:gap-8 items-center pb-20 md:pb-24">
-          <div>
-            <motion.div
-              initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full mb-6 text-[11px] font-semibold tracking-wide text-white/60"
-              style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#ff6a3d', boxShadow: '0 0 8px rgba(255,106,61,0.9)' }} />
-              COMUNIDAD DE IA
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-4xl md:text-[3.3rem] font-bold leading-[1.05] tracking-tight mb-5"
-            >
-              Aprende IA gratis. Y llévala hasta <span className="text-gradient-coral">monetizarla</span>.
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="text-white/55 text-base md:text-lg leading-relaxed max-w-md mb-8"
-            >
-              Empieza gratis dominando la IA en <span className="text-white/85 font-medium">The Grid</span>, y sube a <span style={{ color: '#ff8a66' }} className="font-medium">The Vault</span> cuando quieras convertirla en ingresos reales.
-            </motion.p>
-
-            <motion.button
-              initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.26 }}
-              whileHover={{ y: -2, boxShadow: '0 16px 40px -12px rgba(255,106,61,0.6)' }}
-              whileTap={{ scale: 0.97 }}
-              onClick={scrollToPlanes}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold text-black cursor-pointer"
-              style={{ background: 'linear-gradient(135deg, #ff8a66, #f26a4b)', boxShadow: '0 10px 30px -10px rgba(255,106,61,0.55)' }}
-            >
-              Empieza tu camino ↓
-            </motion.button>
-
-            <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.36 }}
-              className="flex items-center gap-3 mt-8"
-            >
-              <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0" style={{ border: '1px solid rgba(255,255,255,0.15)' }}>
-                <img src="/the-vault/imagenes/profile.png" alt="Diego Ortega" className="w-full h-full object-cover" />
-              </div>
-              <p className="text-xs text-white/50 leading-tight">
-                Creada por <span className="text-white/85 font-semibold">Diego Ortega</span><br />
-                Founder de NoxAI · Ing. en Ciencia de Datos
-              </p>
-            </motion.div>
-          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.12 }}
+            className="mt-4 text-[15px] md:text-lg text-white/60 leading-relaxed max-w-md"
+          >
+            The Grid es mi comunidad gratis en Skool: cursos, recursos y una comunidad activa para dominar las herramientas de IA que importan.
+          </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto w-full max-w-[270px]"
+            initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.18 }}
+            className="mt-7 flex flex-col sm:flex-row gap-3"
           >
-            <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[125%] aspect-square rounded-full blur-3xl opacity-60 pointer-events-none"
-              style={{ background: 'rgba(255,106,61,0.35)' }}
-            />
-            <img
-              src="/the-vault/imagenes/skool.png"
-              alt="La comunidad por dentro"
-              className="relative w-full rounded-2xl"
-              style={{ border: '1px solid rgba(255,255,255,0.12)', boxShadow: '0 30px 60px -20px rgba(0,0,0,0.8)' }}
-            />
+            <BotonUnirse />
+            <a href="#incluye" className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full border border-white/15 text-[14px] font-medium">
+              ¿Qué incluye?
+            </a>
+          </motion.div>
+
+          <motion.dl
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.24 }}
+            className="mt-8 grid grid-cols-3 border-y border-white/[0.08]"
+          >
+            {[
+              { v: '+1.7K', l: 'miembros' },
+              { v: '3', l: 'cursos gratis' },
+              { v: 'Semanal', l: 'tips nuevos' },
+            ].map((d, i) => (
+              <div key={d.l} className={`py-4 ${i > 0 ? 'pl-4 border-l border-white/[0.08]' : ''}`}>
+                <dt className="font-display text-[22px] md:text-[28px] font-bold tracking-tight leading-none">{d.v}</dt>
+                <dd className="mt-1 text-[12px] text-white/45">{d.l}</dd>
+              </div>
+            ))}
+          </motion.dl>
+
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }}
+            className="mt-7 flex items-center gap-3"
+          >
+            <img src="/images/comunidad/profile.png" alt="Diego Ortega" className="w-10 h-10 rounded-full object-cover ring-1 ring-white/15" />
+            <p className="text-[12px] text-white/50 leading-tight">
+              Creada por <span className="text-white/85 font-semibold">Diego Ortega</span>
+              <br />Creador de contenido de IA · @ortegoat
+            </p>
           </motion.div>
         </div>
 
-        {/* ══ ELIGE TU CAMINO (roadmap estilo videojuego) ══ */}
-        <div id="planes" className="scroll-mt-6 mb-24">
-          <motion.div {...inView(0)} className="text-center mb-12">
-            <p className="text-[11px] text-white/40 uppercase tracking-[0.25em] mb-3 font-bold">Tu camino</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-3">Elige tu nivel</h2>
-            <p className="text-white/50 text-sm max-w-md mx-auto">Empieza gratis, sube de nivel cuando quieras convertir la IA en ingresos.</p>
-          </motion.div>
-
-          <div className="relative">
-            {/* Ruta vertical */}
-            <div
-              className="absolute left-6 top-6 bottom-6 w-[3px] -translate-x-1/2 rounded-full"
-              style={{ background: 'linear-gradient(to bottom, rgba(20,184,166,0.7), rgba(255,106,61,0.7))' }}
-            />
-
-            {/* ── NIVEL 01 · The Grid ── */}
-            <motion.div {...inView(0.05)} className="relative flex gap-5 md:gap-7 pb-8">
-              <div className="flex-shrink-0">
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center font-display text-base font-bold relative z-10"
-                  style={{ background: '#0d0d0d', border: '2px solid #14b8a6', color: '#2dd4bf', boxShadow: '0 0 22px rgba(20,184,166,0.55)' }}
-                >
-                  01
-                </div>
-              </div>
-              <div
-                className="flex-1 rounded-3xl p-6 md:p-7"
-                style={{ background: 'rgba(20,184,166,0.05)', border: '1px solid rgba(20,184,166,0.28)' }}
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-teal-400">Nivel 1 · Gratis · Empieza aquí</p>
-                  <span className="text-xs text-white/40 font-medium">+1.7K miembros</span>
-                </div>
-                <h3 className="font-display text-2xl font-bold text-white mb-2">The Grid</h3>
-                <p className="text-sm text-white/55 leading-relaxed mb-5">
-                  Aprende a usar la IA desde cero. Tu base para dominar las herramientas y empezar a aplicarlas.
-                </p>
-                <ul className="grid sm:grid-cols-2 gap-x-5 gap-y-2.5 mb-6">
-                  {gridFeatures.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5 text-sm text-white/70 leading-snug">
-                      <span className="text-teal-400 mt-0.5">✓</span> {b}
-                    </li>
-                  ))}
-                </ul>
-                <motion.button
-                  whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
-                  onClick={goGrid}
-                  className="w-full sm:w-auto px-8 py-3 rounded-xl text-sm font-bold text-white cursor-pointer"
-                  style={{ background: 'rgba(20,184,166,0.16)', border: '1px solid rgba(20,184,166,0.45)' }}
-                >
-                  Únete gratis →
-                </motion.button>
-              </div>
-            </motion.div>
-
-            {/* ── NIVEL 02 · The Vault ── */}
-            <motion.div {...inView(0.1)} className="relative flex gap-5 md:gap-7">
-              <div className="flex-shrink-0">
-                <motion.div
-                  animate={{ boxShadow: ['0 0 20px rgba(255,106,61,0.4)', '0 0 34px rgba(255,106,61,0.75)', '0 0 20px rgba(255,106,61,0.4)'] }}
-                  transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                  className="w-12 h-12 rounded-full flex items-center justify-center font-display text-base font-bold relative z-10"
-                  style={{ background: '#0d0d0d', border: '2px solid #ff6a3d', color: '#ff8a66' }}
-                >
-                  02
-                </motion.div>
-              </div>
-              <div
-                className="flex-1 rounded-3xl p-6 md:p-7 relative overflow-hidden"
-                style={{
-                  background: 'linear-gradient(160deg, rgba(255,106,61,0.14), rgba(255,138,102,0.03))',
-                  border: '1px solid rgba(255,138,102,0.42)',
-                  boxShadow: '0 0 60px -18px rgba(255,106,61,0.4)',
-                }}
-              >
-                <div className="absolute top-6 right-6 px-2.5 py-1 rounded-full text-[9px] font-black tracking-widest text-black" style={{ background: 'linear-gradient(135deg, #ff8a66, #f26a4b)' }}>
-                  RECOMENDADO
-                </div>
-                <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider mb-1" style={{ color: '#ff8a66' }}>
-                  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#ff6a3d', boxShadow: '0 0 8px rgba(255,106,61,0.9)' }} />
-                  Nivel 2 · Pre-lanzamiento · Para monetizar
-                </p>
-                <h3 className="font-display text-2xl font-bold text-white mb-2">The Vault</h3>
-                <p className="text-sm text-white/60 leading-relaxed mb-5">
-                  El siguiente nivel: convierte lo que aprendiste en ingresos reales, con acompañamiento directo y proyectos aplicados.
-                </p>
-                <ul className="grid sm:grid-cols-2 gap-x-5 gap-y-2.5 mb-6">
-                  {vaultFeatures.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5 text-sm text-white/80 leading-snug">
-                      <span className="mt-0.5" style={{ color: '#ff8a66' }}>✦</span> {b}
-                    </li>
-                  ))}
-                </ul>
-                <motion.button
-                  whileHover={{ scale: 1.02, boxShadow: '0 16px 40px -12px rgba(255,106,61,0.6)' }} whileTap={{ scale: 0.98 }}
-                  onClick={goVault}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-xl text-sm font-bold text-black cursor-pointer"
-                  style={{ background: 'linear-gradient(135deg, #ff8a66, #f26a4b)', boxShadow: '0 10px 30px -10px rgba(255,106,61,0.55)' }}
-                >
-                  Quiero mi lugar →
-                </motion.button>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* ══ LO QUE CONSTRUYEN LOS ALUMNOS ══ */}
-        <div className="mb-24">
-          <motion.div {...inView(0)} className="mb-8">
-            <p className="text-[11px] text-white/40 uppercase tracking-[0.25em] mb-3 font-bold">Comunidad real</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white">Lo que construyen los alumnos</h2>
-            <p className="text-white/50 text-sm mt-2">Comentarios reales de la comunidad en Skool.</p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-[540px] overflow-hidden items-start" style={maskY}>
-            <MarqueeCol items={commentsColA} />
-            <MarqueeCol items={commentsColB} reverse className="hidden md:flex" />
-          </div>
-        </div>
-
-        {/* ══ CTA FINAL ══ */}
         <motion.div
-          {...inView(0)}
-          className="rounded-3xl p-10 md:p-14 text-center relative overflow-hidden mb-10"
-          style={{
-            background: 'linear-gradient(135deg, rgba(255,106,61,0.16), rgba(255,138,102,0.04))',
-            border: '1px solid rgba(255,138,102,0.4)',
-          }}
+          initial={{ opacity: 0, y: 20, rotate: 0 }} animate={{ opacity: 1, y: 0, rotate: 2 }} transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto w-full max-w-[200px] md:max-w-[290px]"
         >
-          <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(500px circle at 50% 0%, rgba(255,106,61,0.2), transparent 60%)' }} />
-          <div className="relative">
-            <h2 className="font-display text-3xl md:text-[2.6rem] font-bold text-white leading-tight mb-3">
-              ¿Listo para monetizar con IA?
-            </h2>
-            <p className="text-white/60 text-base max-w-md mx-auto mb-8">
-              Entra a la lista de The Vault y sé de los primeros en construir con acompañamiento directo.
-            </p>
-            <motion.button
-              whileHover={{ scale: 1.03, boxShadow: '0 18px 44px -12px rgba(255,106,61,0.65)' }} whileTap={{ scale: 0.97 }}
-              onClick={goVault}
-              className="px-9 py-4 rounded-xl text-sm font-bold text-black cursor-pointer"
-              style={{ background: 'linear-gradient(135deg, #ff8a66, #f26a4b)', boxShadow: '0 12px 34px -10px rgba(255,106,61,0.6)' }}
-            >
-              Quiero mi lugar en The Vault →
-            </motion.button>
-            <p className="text-xs text-white/45 mt-5">
-              ¿Apenas empiezas?{' '}
-              <button onClick={goGrid} className="text-teal-400 hover:text-teal-300 font-semibold cursor-pointer bg-transparent border-none">
-                Entra gratis a The Grid
-              </button>
-            </p>
+                    <div className="relative rounded-[26px] bg-[#141414] border border-white/[0.06] p-2">
+            <img src="/images/comunidad/skool.png" alt="The Grid en Skool" className="w-full rounded-[20px]" />
           </div>
         </motion.div>
-      </div>
-    </div>
+      </section>
+
+      {/* ── QUÉ INCLUYE (mosaico) ── */}
+      <section id="incluye" className="scroll-mt-24 mt-20 md:mt-28">
+        <motion.div {...reveal()} className="mb-6 md:mb-10">
+          <p className="text-[11px] md:text-[12px] uppercase tracking-[0.18em] text-white/40">Qué incluye</p>
+          <h2 className="mt-2 font-display text-[28px] md:text-[44px] font-bold tracking-tight leading-[1.05]">
+            Todo lo que necesitas, <span className="text-white/45">gratis.</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <motion.div {...reveal(0.05)} className="col-span-2 md:row-span-2 rounded-[26px] bg-[#141414] border border-white/[0.06] p-5 md:p-8 flex flex-col">
+            <Icono d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V5a2 2 0 0 1 2-2h14v18H6.5A2.5 2.5 0 0 1 4 19.5z" />
+            <h3 className="mt-5 font-display text-[22px] md:text-[30px] font-bold tracking-tight leading-none">3 cursos desde cero</h3>
+            <p className="mt-2 text-[14px] text-white/55">Paso a paso, a tu ritmo.</p>
+            <ol className="mt-6 md:mt-auto">
+              {cursos.map((c, i) => (
+                <li key={c} className="flex items-center gap-4 py-3.5 border-t border-white/[0.08]">
+                  <span className="font-display text-[13px] text-white/35 w-6">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-[15px] md:text-[16px] font-medium">{c}</span>
+                </li>
+              ))}
+            </ol>
+          </motion.div>
+
+          {extras.map((x, i) => (
+            <motion.div
+              key={x.t}
+              {...reveal(0.08 + i * 0.04)}
+              className={`rounded-[22px] bg-[#141414] border border-white/[0.06] p-4 md:p-6 flex flex-col ${x.ancho ? 'col-span-2' : ''}`}
+            >
+              <Icono d={x.icono} />
+              <h3 className="mt-4 md:mt-auto pt-0 md:pt-8 font-display text-[16px] md:text-[19px] font-semibold tracking-tight leading-snug">{x.t}</h3>
+              <p className="mt-1 text-[12px] md:text-[13px] text-white/50 leading-snug">{x.d}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <motion.div {...reveal()} className="mt-6 flex justify-center">
+          <BotonUnirse />
+        </motion.div>
+      </section>
+
+      {/* ── COMENTARIOS ── */}
+      <section className="mt-16 md:mt-24">
+        <motion.div {...reveal()} className="mb-6 md:mb-8">
+          <p className="text-[11px] md:text-[12px] uppercase tracking-[0.18em] text-white/40">Comunidad real</p>
+          <h2 className="mt-2 font-display text-[28px] md:text-[44px] font-bold tracking-tight leading-none">Lo que dicen los miembros</h2>
+          <p className="mt-3 text-[14px] md:text-[16px] text-white/55">Comentarios reales de la comunidad en Skool.</p>
+        </motion.div>
+        <motion.div
+          {...reveal()}
+          className="rounded-[26px] bg-[#141414] border border-white/[0.06] p-3 md:p-4 h-[460px] md:h-[540px] overflow-hidden"
+        >
+          <div
+            className="grid grid-cols-1 md:grid-cols-2 gap-3 h-full overflow-hidden"
+            style={{
+              maskImage: 'linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent)',
+              WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent)',
+            }}
+          >
+            <Columna items={comentarios} />
+            <Columna items={comentariosB} reverse className="hidden md:flex" />
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ── CTA FINAL ── */}
+      <motion.section
+        {...reveal()}
+        className="relative overflow-hidden mt-16 md:mt-24 mb-6 rounded-[28px] bg-[#141414] border border-white/[0.06] p-7 md:p-14 text-center"
+      >
+        <h2 className="relative font-display text-[28px] md:text-[44px] font-bold tracking-tight leading-[1.05]">¿Listo para aprender IA?</h2>
+        <p className="relative mt-3 text-[14px] md:text-[16px] text-white/60 max-w-md mx-auto">
+          Únete gratis a The Grid y aprende con más de 1,700 personas que ya usan IA.
+        </p>
+        <BotonUnirse className="relative mt-7" />
+      </motion.section>
+    </SiteShell>
   )
 }

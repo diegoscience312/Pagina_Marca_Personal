@@ -1,5 +1,20 @@
 {
+  "redirects": [
+    {
+      "source": "/the-vault",
+      "destination": "/comunidad",
+      "permanent": true
+    },
+    {
+      "source": "/the-vault/(.*)",
+      "destination": "/comunidad",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ]
 }

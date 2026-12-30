@@ -10,12 +10,16 @@
 //   archivo     → ruta del PDF dentro de /public. Se abre en el visor DENTRO
 //                 de la página (no redirige a Drive).
 //   url         → (opcional) link externo en vez de "archivo" (abre en pestaña nueva)
-//   destacada   → true para badge ⭐ (opcional)
+//   destacada   → (ya no se usa; las estrellas salen de "masVistas")
 //   reel        → (opcional) reel de Instagram de donde salió la guía.
 //                 Es un objeto { titulo, thumb }:
 //                   titulo → nombre del reel que se muestra en la tarjeta
-//                   thumb  → (opcional) imagen de portada dentro de /public,
-//                            ej. '/reels/mi-reel.jpg'. Si falta, se usa un degradado.
+//                   thumb  → (opcional) portada del reel dentro de /public,
+//                            ej. '/images/reels/mi-reel.jpg' (vertical 9:16).
+//                            Si falta, se usa un degradado.
+//                   url    → (opcional) link al reel en Instagram/TikTok.
+//                 La guía más reciente sale en "Lo del último video" del home
+//                 con su portada a la derecha.
 //                 Las guías con "reel" aparecen en la sección "🎬 Últimos Reels"
 //                 arriba de la página. Al dar clic se abre la guía.
 //
@@ -25,6 +29,16 @@
 
 // Orden en que aparecen los filtros de categoría:
 export const categorias = ['Claude Code', 'Contenido', 'Negocio', 'Diseño & Web', 'Recursos']
+
+// ⭐ Las 5 guías más vistas (según Vercel Analytics): salen con estrella
+// y en la fila "Las más vistas". Actualízalas cuando cambien.
+export const masVistas = [
+  'prompts-sistemas-vida-claude',
+  'ultron-asistente-de-voz',
+  'jarvis-guia',
+  'echo-dot-jarvis',
+  'jarvis-rayban-meta',
+]
 
 export const guias = [
   // ── Recursos ───────────────────────────────────────────────────────────

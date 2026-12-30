@@ -18,6 +18,7 @@ export default {
         'float-slow': 'float 6s ease-in-out infinite',
         'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
         'gradient-shift': 'gradientShift 8s ease infinite',
+        'marquee': 'marquee 40s linear infinite',
       },
       keyframes: {
         float: {
@@ -27,6 +28,10 @@ export default {
         pulseGlow: {
           '0%, 100%': { boxShadow: '0 0 10px rgba(139, 92, 246, 0.4)' },
           '50%': { boxShadow: '0 0 25px rgba(139, 92, 246, 0.8)' },
+        },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
         gradientShift: {
           '0%, 100%': { backgroundPosition: '0% 50%' },
